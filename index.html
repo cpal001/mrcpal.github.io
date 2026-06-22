@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPAL — Computational Perception &amp; Animation Lab</title>
+<meta name="description" content="Computational Perception and Animation Lab at Bowie State University — deep learning research in computer vision, agriculture, security, and space applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --panel:#11151F;
+    --panel-border:#222838;
+    --mint:#7FE7C4;
+    --blue:#5B7FFF;
+    --text:#E8EAED;
+    --muted:#8B93A3;
+    --mono:'JetBrains Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px clamp(20px,5vw,60px);
+    background:rgba(11,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-border);
+  }
+  .nav-logo{
+    font-family:var(--display); font-weight:600; font-size:15px;
+    letter-spacing:0.02em; display:flex; align-items:center; gap:8px;
+  }
+  .nav-logo .dot{width:6px;height:6px;background:var(--mint);border-radius:50%;box-shadow:0 0 8px var(--mint);}
+  .nav-links{display:flex; gap:32px; font-size:13px; font-family:var(--mono); color:var(--muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--mint);}
+  .nav-toggle{display:none;}
+  @media (max-width:720px){
+    .nav-links{display:none;}
+  }
+
+  section{padding:120px clamp(20px,5vw,60px) 80px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+    padding-top:140px;
+  }
+  .hero-frame{
+    position:relative;
+    max-width:900px;
+  }
+  .corner{
+    position:absolute; width:22px; height:22px;
+    border-color:var(--mint);
+  }
+  .corner.tl{top:-20px; left:-20px; border-top:2px solid; border-left:2px solid;}
+  .corner.tr{top:-20px; right:-20px; border-top:2px solid; border-right:2px solid;}
+  .corner.bl{bottom:-20px; left:-20px; border-bottom:2px solid; border-left:2px solid;}
+  .corner.br{bottom:-20px; right:-20px; border-bottom:2px solid; border-right:2px solid;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--mint);
+    letter-spacing:0.12em; text-transform:uppercase;
+    margin-bottom:24px; display:flex; align-items:center; gap:10px;
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.1s;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--mint);}
+  h1.hero-title{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.05; letter-spacing:-0.01em;
+    margin-bottom:28px;
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.25s;
+  }
+  h1.hero-title span{color:var(--mint);}
+  .hero-sub{
+    font-size:clamp(1rem,1.6vw,1.2rem); color:var(--muted); max-width:600px;
+    margin-bottom:40px;
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.4s;
+  }
+  .hero-meta{
+    display:flex; gap:40px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:13px; color:var(--muted);
+    opacity:0; animation:fadeUp .8s ease forwards; animation-delay:.55s;
+  }
+  .hero-meta b{color:var(--text); font-weight:500;}
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .scan-line{
+    position:absolute; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--mint), transparent);
+    opacity:.5;
+    animation:scan 5s linear infinite;
+  }
+  @keyframes scan{
+    0%{top:0; opacity:0;}
+    10%{opacity:.5;}
+    90%{opacity:.5;}
+    100%{top:100%; opacity:0;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{margin-bottom:56px; max-width:640px;}
+  .section-tag{
+    font-family:var(--mono); font-size:12px; color:var(--mint);
+    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:14px;
+    display:block;
+  }
+  .section-head h2{
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(1.7rem,3.4vw,2.4rem);
+    letter-spacing:-0.01em; margin-bottom:14px;
+  }
+  .section-head p{color:var(--muted); font-size:15px;}
+
+  /* ---------- PROJECTS GRID ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--panel-border);
+    border:1px solid var(--panel-border);
+  }
+  @media (max-width:780px){ .grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--panel);
+    padding:36px;
+    position:relative;
+    transition:background .25s ease;
+  }
+  .card:hover{background:#141A28;}
+  .card-frame{position:relative;}
+  .card .corner{width:14px; height:14px; opacity:0; transition:opacity .25s ease;}
+  .card .corner.tl{top:-8px; left:-8px;}
+  .card .corner.tr{top:-8px; right:-8px;}
+  .card .corner.bl{bottom:-8px; left:-8px;}
+  .card .corner.br{bottom:-8px; right:-8px;}
+  .card:hover .corner{opacity:1;}
+  .card-index{
+    font-family:var(--mono); font-size:12px; color:var(--blue);
+    margin-bottom:18px; display:block;
+  }
+  .card h3{
+    font-family:var(--display); font-weight:600; font-size:1.25rem;
+    margin-bottom:14px; line-height:1.3;
+  }
+  .card p{color:var(--muted); font-size:14px; margin-bottom:22px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:11px; color:var(--mint);
+    border:1px solid rgba(127,231,196,0.25); background:rgba(127,231,196,0.06);
+    padding:4px 10px; border-radius:3px;
+  }
+
+  /* ---------- TEAM ---------- */
+  .team-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px; background:var(--panel-border); border:1px solid var(--panel-border);
+  }
+  .member{
+    background:var(--panel);
+    height:120px;
+    perspective:1000px;
+  }
+  .member-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .member:hover .member-inner{transform:rotateY(180deg);}
+  .member-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    padding:24px;
+    display:flex; flex-direction:column; justify-content:center; gap:4px;
+  }
+  .member-face.front{background:var(--panel);}
+  .member-face.back{
+    background:#171D2C;
+    transform:rotateY(180deg);
+    justify-content:space-between;
+  }
+  .member .name{font-family:var(--display); font-weight:600; font-size:15px;}
+  .member .role{font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .member.advisor .role{color:var(--mint);}
+  .member-face.back .role{color:var(--mint); font-size:11px; letter-spacing:.04em; text-transform:uppercase;}
+  .member-face.back .tagline{font-size:13px; color:var(--text); line-height:1.45;}
+  .member-face.back .index{font-family:var(--mono); font-size:11px; color:var(--blue);}
+  @media (prefers-reduced-motion: reduce){
+    .member:hover .member-inner{transform:none;}
+    .member-face.back{display:none;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    border:1px solid var(--panel-border); background:var(--panel);
+    padding:60px clamp(24px,5vw,60px);
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px;
+    position:relative;
+  }
+  .contact-panel h2{
+    font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3vw,2.2rem);
+    max-width:480px;
+  }
+  .contact-panel h2 span{color:var(--mint);}
+  .btn{
+    font-family:var(--mono); font-size:13px; color:var(--bg);
+    background:var(--mint); padding:14px 28px; border-radius:3px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(127,231,196,0.25);}
+
+  footer{
+    padding:32px clamp(20px,5vw,60px);
+    border-top:1px solid var(--panel-border);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--mint); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span class="dot"></span>CPAL</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/orgs/your-lab-org/repositories" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="scan-line"></div>
+  <div class="hero-frame">
+    <span class="corner tl"></span><span class="corner tr"></span>
+    <span class="corner bl"></span><span class="corner br"></span>
+    <span class="eyebrow">Bowie State University</span>
+    <h1 class="hero-title">Teaching machines<br>to <span>perceive</span> &amp; classify.</h1>
+    <p class="hero-sub">The Computational Perception and Animation Lab builds deep learning systems that read images — from salt formations and crop health to forensic fakes — and turn pixels into decisions.</p>
+    <div class="hero-meta">
+      <span>Advisor: <b>J. Yan</b></span>
+      <span>Active projects: <b>5</b></span>
+      <span>Focus: <b>Vision · ML · Security</b></span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head reveal">
+    <span class="section-tag">// Research</span>
+    <h2>What we're building</h2>
+    <p>Each project pairs a real-world classification or detection problem with a deep learning pipeline designed to solve it.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="card-index">01 / Materials</span>
+      <h3>Salt Creep Classification</h3>
+      <p>Benchmarking DenseNet, GoogleNet, MobileNet, ResNet, and VGG to classify salt creep formations from image data, using confusion matrices to find the most effective architecture for early diagnosis.</p>
+      <div class="tags"><span class="tag">deep learning</span><span class="tag">image classification</span></div>
+    </div>
+
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="card-index">02 / Space Biology</span>
+      <h3>Kale Monitoring in Microgravity</h3>
+      <p>Non-contact DL/ML monitoring of hydroponically grown kale in a simulated microgravity environment — predicting harvest readiness from color, size, and growth signals.</p>
+      <div class="tags"><span class="tag">ML monitoring</span><span class="tag">agtech</span></div>
+    </div>
+
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="card-index">03 / Agriculture</span>
+      <h3>Plant Phenotyping</h3>
+      <p>Using Mask2Former for instance segmentation, isolating individual plants in complex scenes to unlock phenotyping insights for farmers and researchers.</p>
+      <div class="tags"><span class="tag">segmentation</span><span class="tag">computer vision</span></div>
+    </div>
+
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="card-index">04 / Forensics</span>
+      <h3>Fake Image Detection on Raspberry Pi</h3>
+      <p>A lightweight forensic analyzer that detects AI-generated imagery on edge devices. Built a GAN dataset (StyleGAN, ProGAN, BasicGAN), then ported an adaptive detector to Raspberry Pi.</p>
+      <div class="tags"><span class="tag">GANs</span><span class="tag">edge AI</span></div>
+    </div>
+
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="card-index">05 / Education</span>
+      <h3>Cryptographic Simulator</h3>
+      <p>A Targeted Infusion Project: a cloud-based cryptographic simulator built to strengthen undergraduate learning in cybersecurity education.</p>
+      <div class="tags"><span class="tag">cybersecurity</span><span class="tag">cloud</span></div>
+    </div>
+
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="card-index">06 / Open</span>
+      <h3>Collaborate with us</h3>
+      <p>This lab is actively growing. If you're a student or researcher interested in vision, ML, or applied AI — reach out and let's talk.</p>
+      <div class="tags"><span class="tag">open to collaboration</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="team">
+  <div class="section-head reveal">
+    <span class="section-tag">// Team</span>
+    <h2>Who's behind the lab</h2>
+  </div>
+  <div class="team-grid reveal">
+    <div class="member advisor">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">J. Yan</span><span class="role">Advisor</span></div>
+        <div class="member-face back"><span class="index">01</span><span class="tagline">Leads CPAL's research direction across vision, ML, and applied AI.</span><span class="role">Advisor</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">R. Agada</span><span class="role">Postdoctoral Researcher</span></div>
+        <div class="member-face back"><span class="index">02</span><span class="tagline">Bridges lab research with applied deployment.</span><span class="role">Postdoc</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">A. Ogundiran</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">03</span><span class="tagline">Working on image-based classification pipelines.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">S. Kolachina</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">04</span><span class="tagline">Focused on deep learning model benchmarking.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">T. Akinjala</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">05</span><span class="tagline">Contributing to agricultural vision research.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">H. Audu</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">06</span><span class="tagline">Working on edge AI and embedded inference.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">V. Dodda</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">07</span><span class="tagline">Researching segmentation and phenotyping models.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">E. Olayemi</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">08</span><span class="tagline">Exploring forensic image detection methods.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">T. Ayodeji</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">09</span><span class="tagline">Supporting cybersecurity education tooling.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+    <div class="member">
+      <div class="member-inner">
+        <div class="member-face front"><span class="name">K. Epps</span><span class="role">Researcher</span></div>
+        <div class="member-face back"><span class="index">10</span><span class="tagline">Contributing across lab research initiatives.</span><span class="role">Researcher</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-panel reveal">
+    <h2>Want to collaborate, <span>or just say hi?</span></h2>
+    <a class="btn" href="https://www.bowiestate.edu" target="_blank" rel="noopener">Visit Bowie State ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Computational Perception and Animation Lab</span>
+  <span>Bowie State University</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
