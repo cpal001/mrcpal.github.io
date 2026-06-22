@@ -169,6 +169,7 @@
   }
 
   /* ---------- TEAM ---------- */
+  /* ---Old version 
   .team-grid{
     display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:1px; background:var(--panel-border); border:1px solid var(--panel-border);
@@ -206,6 +207,73 @@
     .member:hover .member-inner{transform:none;}
     .member-face.back{display:none;}
   }
+  */
+
+    :root{
+    --bg:#0B0E14; --panel:#11151F; --panel-border:#222838;
+    --mint:#7FE7C4; --blue:#5B7FFF; --text:#E8EAED; --muted:#8B93A3;
+    --mono:'JetBrains Mono', monospace; --display:'Space Grotesk', sans-serif; --body:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg); color:var(--text); font-family:var(--body); padding:80px clamp(20px,5vw,60px);}
+  .section-head{margin-bottom:48px; max-width:640px;}
+  .section-tag{font-family:var(--mono); font-size:12px; color:var(--mint); letter-spacing:.12em; text-transform:uppercase; margin-bottom:14px; display:block;}
+  .section-head h2{font-family:var(--display); font-weight:600; font-size:clamp(1.7rem,3.4vw,2.4rem); letter-spacing:-.01em;}
+ 
+  .terminal{
+    border:1px solid var(--panel-border); background:var(--panel);
+    border-radius:6px; overflow:hidden;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 18px; background:#161B27; border-bottom:1px solid var(--panel-border);
+  }
+  .term-dot{width:9px; height:9px; border-radius:50%;}
+  .term-dot.r{background:#FF5F57;} .term-dot.y{background:#FEBC2E;} .term-dot.g{background:#28C840;}
+  .term-title{font-family:var(--mono); font-size:12px; color:var(--muted); margin-left:8px;}
+ 
+  .term-body{padding:24px 28px 32px; font-family:var(--mono); font-size:13.5px; line-height:1.9;}
+  .term-line{color:var(--muted); margin-bottom:2px;}
+  .term-line .prompt{color:var(--mint);}
+  .term-line .path{color:var(--blue);}
+ 
+  .roster-row{
+    display:grid; grid-template-columns:90px 1fr 160px;
+    align-items:baseline; padding:9px 0; cursor:default;
+    border-bottom:1px dashed transparent;
+    transition:border-color .2s ease;
+  }
+  .roster-row:hover{border-color:var(--panel-border);}
+  .roster-row .idx{color:var(--blue);}
+  .roster-row .nm{color:var(--text); font-weight:500;}
+  .roster-row .role{color:var(--muted); text-align:right;}
+  .roster-row .role.advisor{color:var(--mint);}
+  .roster-row .comment{
+    grid-column:1 / -1; color:#5C6577; font-size:12.5px;
+    max-height:0; opacity:0; overflow:hidden;
+    transition:max-height .25s ease, opacity .25s ease;
+    padding-left:90px;
+  }
+  .roster-row:hover .comment{max-height:24px; opacity:1;}
+  .comment::before{content:'// ';}
+ 
+  .blink{
+    display:inline-block; width:7px; height:14px; background:var(--mint);
+    margin-left:6px; vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+ 
+  @media (prefers-reduced-motion: reduce){
+    .roster-row .comment{transition:none;}
+    .blink{animation:none;}
+  }
+ 
+  @media (max-width:560px){
+    .roster-row{grid-template-columns:50px 1fr 110px; font-size:12px;}
+    .comment{padding-left:50px !important;}
+  }
+
 
   /* ---------- CONTACT ---------- */
   .contact-panel{
@@ -340,7 +408,8 @@
   </div>
 </section>
 
-<section id="team">
+
+<!-- <section id="team">
   <div class="section-head reveal">
     <span class="section-tag">// Team</span>
     <h2>Who's behind the lab</h2>
@@ -407,7 +476,53 @@
       </div>
     </div>
   </div>
-</section>
+</section> -->
+
+<div class="section-head">
+  <span class="section-tag">// Team</span>
+  <h2>Who's behind the lab</h2>
+</div>
+ 
+<div class="terminal">
+  <div class="term-bar">
+    <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+    <span class="term-title">cpal — team.sh — hover a row</span>
+  </div>
+  <div class="term-body">
+    <div class="term-line"><span class="prompt">$</span> cat <span class="path">./team/roster.txt</span></div>
+    <div id="roster"></div>
+    <div class="term-line" style="margin-top:14px;">10 members listed<span class="blink"></span></div>
+  </div>
+</div>
+ 
+<script>
+  const team = [
+    {name:"J. Yan", role:"advisor", advisor:true, tagline:"leads research direction across vision, ML, applied AI"},
+    {name:"R. Agada", role:"postdoc", tagline:"bridges lab research with applied deployment"},
+    {name:"A. Ogundiran", role:"researcher", tagline:"image-based classification pipelines"},
+    {name:"S. Kolachina", role:"researcher", tagline:"deep learning model benchmarking"},
+    {name:"T. Akinjala", role:"researcher", tagline:"agricultural vision research"},
+    {name:"H. Audu", role:"researcher", tagline:"edge AI and embedded inference"},
+    {name:"V. Dodda", role:"researcher", tagline:"segmentation and phenotyping models"},
+    {name:"E. Olayemi", role:"researcher", tagline:"forensic image detection methods"},
+    {name:"T. Ayodeji", role:"researcher", tagline:"cybersecurity education tooling"},
+    {name:"K. Epps", role:"researcher", tagline:"contributing across lab initiatives"}
+  ];
+ 
+  const roster = document.getElementById('roster');
+  team.forEach((m,i)=>{
+    const row = document.createElement('div');
+    row.className = 'roster-row';
+    row.innerHTML = `
+      <span class="idx">[${String(i+1).padStart(2,'0')}]</span>
+      <span class="nm">${m.name}</span>
+      <span class="role ${m.advisor?'advisor':''}">${m.role}</span>
+      <span class="comment">${m.tagline}</span>
+    `;
+    roster.appendChild(row);
+  });
+</script>
+
 
 <section id="contact">
   <div class="contact-panel reveal">
